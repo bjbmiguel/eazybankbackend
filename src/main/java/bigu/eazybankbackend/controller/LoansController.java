@@ -20,7 +20,7 @@ public class LoansController {
     private final CustomerService customerService;
 
     @GetMapping("/myLoans")
-    public List<Loans> getLoanDetails(@RequestParam String email) {
+    public List<Loans> getLoanDetails(@RequestParam String email){
         var customer = customerService.findByEmail(email);
         if(!Objects.nonNull(customer)) return null;
         List<Loans> loans = loanRepository.findByCustomerIdOrderByStartDtDesc(customer.getId());

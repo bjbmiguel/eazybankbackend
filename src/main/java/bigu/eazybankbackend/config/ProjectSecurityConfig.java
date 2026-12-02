@@ -49,6 +49,7 @@ public class ProjectSecurityConfig {
         CsrfTokenRequestAttributeHandler csrfTokenRequestAttributeHandler = new CsrfTokenRequestAttributeHandler(); //Expor o token durante o request, usado somente na primeira request , ou seja, quando um novo token é gerado.
         JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
         jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(new KeyCloakRoleConverter());
+        jwtAuthenticationConverter.setPrincipalClaimName("email");
         http.sessionManagement(sessionConfig -> sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS));//Para forçar criar sessão (JSESSIONID) visto que agora usamos uma pág de login costumizado
         http.cors(withDefaults());
         http.csrf(csrfConfig -> csrfConfig.csrfTokenRequestHandler(csrfTokenRequestAttributeHandler)
@@ -69,6 +70,18 @@ public class ProjectSecurityConfig {
         return http.build();
     }
 
+
+    /*
+       @Bean
+    JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtAuthenticationConverter converter =
+                new JwtAuthenticationConverter();
+
+        converter.setPrincipalClaimName("email");
+
+        return converter;
+    }
+     */
 
 
 
